@@ -1,0 +1,43 @@
+<div class="card p-4">
+  <h2 class="text-center mb-4">Uplata listića</h2>
+
+  <% if (error) { %>
+    <div class="alert alert-danger text-center"><%= error %></div>
+  <% } %>
+
+  <form action="/ticket/new" method="POST">
+    <div class="mb-3">
+      <label for="id_number" class="form-label">Broj osobne iskaznice</label>
+      <input
+        type="text"
+        class="form-control"
+        id="id_number"
+        name="id_number"
+        maxlength="20"
+        required
+      />
+    </div>
+
+    <div class="mb-3">
+      <label for="numbers" class="form-label">
+        Brojevi (6–10 brojeva od 1 do 45, odvojeni zarezima)
+      </label>
+      <input
+        type="text"
+        class="form-control"
+        id="numbers"
+        name="numbers"
+        placeholder="npr. 3, 7, 14, 22, 35, 41"
+        required
+      />
+    </div>
+
+    <div class="d-flex justify-content-center">
+      <button type="submit" class="btn btn-primary px-4">Uplati</button>
+    </div>
+  </form>
+
+  <div class="text-center mt-3">
+    <a href="/" class="text-muted">← Povratak na početnu</a>
+  </div>
+</div>
